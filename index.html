@@ -1,0 +1,656 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sawo Coffee | Artisan Café</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'sawo-dark': '#1a1a1a',
+                        'sawo-darker': '#0f0f0f',
+                        'sawo-accent': '#2d4a3e',
+                        'sawo-gold': '#d4af37',
+                        'sawo-cream': '#f5f5dc',
+                    },
+                    fontFamily: {
+                        'serif': ['Cormorant Garamond', 'serif'],
+                        'sans': ['Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #0f0f0f;
+            color: #e5e5e5;
+        }
+        .text-glow {
+            text-shadow: 0 0 20px rgba(212, 175, 55, 0.3);
+        }
+        .menu-item {
+            transition: all 0.3s ease;
+        }
+        .menu-item:hover {
+            transform: translateX(10px);
+            color: #d4af37;
+        }
+        .category-title {
+            position: relative;
+            display: inline-block;
+        }
+        .category-title::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 1px;
+            background: #d4af37;
+            transition: width 0.5s ease;
+        }
+        .category-title:hover::after {
+            width: 100%;
+        }
+        .fade-in {
+            animation: fadeIn 0.8s ease-in;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .parallax-bg {
+            background-attachment: fixed;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-size: cover;
+        }
+        .glass-effect {
+            background: rgba(26, 26, 26, 0.7);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(212, 175, 55, 0.1);
+        }
+    </style>
+</head>
+<body class="font-sans antialiased overflow-x-hidden">
+
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 glass-effect transition-all duration-300" id="navbar">
+        <div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
+            <div class="text-2xl font-serif tracking-widest text-sawo-gold font-semibold">S A W O</div>
+            <div class="hidden md:flex space-x-8 text-sm tracking-widest uppercase">
+                <a href="#drinks" class="hover:text-sawo-gold transition-colors">Drinks</a>
+                <a href="#food" class="hover:text-sawo-gold transition-colors">Food</a>
+                <a href="#seasonal" class="hover:text-sawo-gold transition-colors">Seasonal</a>
+                <a href="#custom" class="hover:text-sawo-gold transition-colors">Customise</a>
+            </div>
+            <button class="md:hidden text-sawo-gold" onclick="toggleMenu()">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1" d="M4 6h16M4 12h16M4 18h16"/>
+                </svg>
+            </button>
+        </div>
+        <!-- Mobile Menu -->
+        <div id="mobileMenu" class="hidden md:hidden glass-effect border-t border-gray-800">
+            <div class="flex flex-col p-6 space-y-4 text-center tracking-widest uppercase text-sm">
+                <a href="#drinks" class="hover:text-sawo-gold" onclick="toggleMenu()">Drinks</a>
+                <a href="#food" class="hover:text-sawo-gold" onclick="toggleMenu()">Food</a>
+                <a href="#seasonal" class="hover:text-sawo-gold" onclick="toggleMenu()">Seasonal</a>
+                <a href="#custom" class="hover:text-sawo-gold" onclick="toggleMenu()">Customise</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="relative h-screen flex items-center justify-center overflow-hidden">
+        <div class="absolute inset-0 bg-gradient-to-b from-sawo-darker via-sawo-dark to-sawo-darker opacity-90"></div>
+        <div class="absolute inset-0 bg-[url('data:image/svg+xml,%3Csvg width=\'60\' height=\'60\' viewBox=\'0 0 60 60\' xmlns=\'http://www.w3.org/2000/svg\'%3E%3Cg fill=\'none\' fill-rule=\'evenodd\'%3E%3Cg fill=\'%23d4af37\' fill-opacity=\'0.03\'%3E%3Cpath d=\'M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z\'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E')] opacity-20"></div>
+        
+        <div class="relative z-10 text-center px-6 max-w-4xl mx-auto fade-in">
+            <p class="text-sawo-gold tracking-[0.3em] text-sm mb-4 uppercase">Artisan Coffee House</p>
+            <h1 class="text-6xl md:text-8xl font-serif text-white mb-6 text-glow italic">Sawo</h1>
+            <p class="text-gray-400 text-lg md:text-xl font-light tracking-wide max-w-2xl mx-auto leading-relaxed">
+                Where every cup tells a story. Experience the art of coffee in its purest form.
+            </p>
+            <div class="mt-12 flex justify-center">
+                <a href="#drinks" class="group relative px-8 py-3 border border-sawo-gold/30 text-sawo-gold hover:bg-sawo-gold hover:text-sawo-darker transition-all duration-300 tracking-widest text-sm uppercase">
+                    View Menu
+                    <span class="absolute inset-0 border border-sawo-gold/30 transform scale-105 opacity-0 group-hover:opacity-100 group-hover:scale-110 transition-all duration-300"></span>
+                </a>
+            </div>
+        </div>
+
+        <div class="absolute bottom-10 left-1/2 transform -translate-x-1/2 animate-bounce">
+            <svg class="w-6 h-6 text-sawo-gold/50" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1" d="M19 14l-7 7m0 0l-7-7m7 7V3"/>
+            </svg>
+        </div>
+    </section>
+
+    <!-- Drinks Section -->
+    <section id="drinks" class="py-20 md:py-32 relative">
+        <div class="max-w-6xl mx-auto px-6">
+            <div class="text-center mb-20">
+                <h2 class="text-4xl md:text-5xl font-serif text-sawo-gold mb-4 category-title">Drinks</h2>
+                <div class="w-24 h-px bg-gradient-to-r from-transparent via-sawo-gold to-transparent mx-auto"></div>
+            </div>
+
+            <!-- Coffee -->
+            <div class="mb-16">
+                <h3 class="text-2xl font-serif text-white/90 mb-8 tracking-widest uppercase text-sm border-b border-white/10 pb-2">Coffee</h3>
+                <div class="grid md:grid-cols-2 gap-x-12 gap-y-4">
+                    <div class="flex justify-between items-baseline menu-item group cursor-default">
+                        <span class="text-gray-300 group-hover:text-sawo-gold transition-colors">Short Black</span>
+                        <div class="flex gap-8 text-sm text-gray-500">
+                            <span>23</span>
+                            <span>-</span>
+                        </div>
+                    </div>
+                    <div class="flex justify-between items-baseline menu-item group cursor-default">
+                        <span class="text-gray-300 group-hover:text-sawo-gold transition-colors">Long Black</span>
+                        <div class="flex gap-8 text-sm text-gray-500">
+                            <span>25</span>
+                            <span>25</span>
+                        </div>
+                    </div>
+                    <div class="flex justify-between items-baseline menu-item group cursor-default">
+                        <span class="text-gray-300 group-hover:text-sawo-gold transition-colors">Piccolo</span>
+                        <div class="flex gap-8 text-sm text-gray-500">
+                            <span>25</span>
+                            <span>-</span>
+                        </div>
+                    </div>
+                    <div class="flex justify-between items-baseline menu-item group cursor-default">
+                        <span class="text-gray-300 group-hover:text-sawo-gold transition-colors">Moccachino</span>
+                        <div class="flex gap-8 text-sm text-gray-500">
+                            <span>28</span>
+                            <span>30</span>
+                        </div>
+                    </div>
+                    <div class="flex justify-between items-baseline menu-item group cursor-default">
+                        <span class="text-gray-300 group-hover:text-sawo-gold transition-colors">Latte</span>
+                        <div class="flex gap-8 text-sm text-gray-500">
+                            <span>27</span>
+                            <span>29</span>
+                        </div>
+                    </div>
+                    <div class="flex justify-between items-baseline menu-item group cursor-default">
+                        <span class="text-gray-300 group-hover:text-sawo-gold transition-colors">Cappuccino</span>
+                        <div class="flex gap-8 text-sm text-gray-500">
+                            <span>27</span>
+                            <span>-</span>
+                        </div>
+                    </div>
+                    <div class="flex justify-between items-baseline menu-item group cursor-default">
+                        <span class="text-gray-300 group-hover:text-sawo-gold transition-colors">Magic</span>
+                        <div class="flex gap-8 text-sm text-gray-500">
+                            <span>27</span>
+                            <span>29</span>
+                        </div>
+                    </div>
+                    <div class="flex justify-between items-baseline menu-item group cursor-default">
+                        <span class="text-gray-300 group-hover:text-sawo-gold transition-colors">Cold Brew</span>
+                        <div class="flex gap-8 text-sm text-gray-500">
+                            <span>-</span>
+                            <span>25</span>
+                        </div>
+                    </div>
+                    <div class="flex justify-between items-baseline menu-item group cursor-default">
+                        <span class="text-gray-300 group-hover:text-sawo-gold transition-colors">Shakerato</span>
+                        <div class="flex gap-8 text-sm text-gray-500">
+                            <span>-</span>
+                            <span>28</span>
+                        </div>
+                    </div>
+                    <div class="flex justify-between items-baseline menu-item group cursor-default">
+                        <span class="text-gray-300 group-hover:text-sawo-gold transition-colors">Affogato</span>
+                        <div class="flex gap-8 text-sm text-gray-500">
+                            <span>-</span>
+                            <span>30</span>
+                        </div>
+                    </div>
+                    <div class="flex justify-between items-baseline menu-item group cursor-default">
+                        <span class="text-gray-300 group-hover:text-sawo-gold transition-colors">Manual Brew</span>
+                        <div class="flex gap-8 text-sm text-gray-500">
+                            <span>28</span>
+                            <span>28</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="flex justify-end gap-8 text-xs text-gray-600 mt-4 uppercase tracking-widest">
+                    <span>Hot</span>
+                    <span>Iced</span>
+                </div>
+            </div>
+
+            <!-- Flavored Coffee -->
+            <div class="mb-16">
+                <h3 class="text-2xl font-serif text-white/90 mb-8 tracking-widest uppercase text-sm border-b border-white/10 pb-2">Flavored Coffee</h3>
+                <div class="grid md:grid-cols-2 gap-x-12 gap-y-4">
+                    <div class="flex justify-between items-baseline menu-item group cursor-default">
+                        <span class="text-gray-300 group-hover:text-sawo-gold transition-colors">Hazelnut Latte</span>
+                        <div class="flex gap-8 text-sm text-gray-500">
+                            <span>30</span>
+                            <span>32</span>
+                        </div>
+                    </div>
+                    <div class="flex justify-between items-baseline menu-item group cursor-default">
+                        <span class="text-gray-300 group-hover:text-sawo-gold transition-colors">Caramel Latte</span>
+                        <div class="flex gap-8 text-sm text-gray-500">
+                            <span>30</span>
+                            <span>32</span>
+                        </div>
+                    </div>
+                    <div class="flex justify-between items-baseline menu-item group cursor-default">
+                        <span class="text-gray-300 group-hover:text-sawo-gold transition-colors">Es Kopi Aren</span>
+                        <div class="flex gap-8 text-sm text-gray-500">
+                            <span>-</span>
+                            <span>24</span>
+                        </div>
+                    </div>
+                    <div class="flex justify-between items-baseline menu-item group cursor-default">
+                        <span class="text-gray-300 group-hover:text-sawo-gold transition-colors">Es Kopi Aren Pandan</span>
+                        <div class="flex gap-8 text-sm text-gray-500">
+                            <span>-</span>
+                            <span>24</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tea -->
+            <div class="mb-16">
+                <h3 class="text-2xl font-serif text-white/90 mb-8 tracking-widest uppercase text-sm border-b border-white/10 pb-2">Tea</h3>
+                <div class="grid md:grid-cols-2 gap-x-12 gap-y-4">
+                    <div class="flex justify-between items-baseline menu-item group cursor-default">
+                        <span class="text-gray-300 group-hover:text-sawo-gold transition-colors">Artisan Tea</span>
+                        <div class="flex gap-8 text-sm text-gray-500">
+                            <span>25</span>
+                            <span>-</span>
+                        </div>
+                    </div>
+                    <div class="flex justify-between items-baseline menu-item group cursor-default">
+                        <span class="text-gray-300 group-hover:text-sawo-gold transition-colors">Ice Peach Tea</span>
+                        <div class="flex gap-8 text-sm text-gray-500">
+                            <span>-</span>
+                            <span>26</span>
+                        </div>
+                    </div>
+                    <div class="flex justify-between items-baseline menu-item group cursor-default">
+                        <span class="text-gray-300 group-hover:text-sawo-gold transition-colors">Ice Lychee Tea</span>
+                        <div class="flex gap-8 text-sm text-gray-500">
+                            <span>-</span>
+                            <span>26</span>
+                        </div>
+                    </div>
+                    <div class="flex justify-between items-baseline menu-item group cursor-default">
+                        <span class="text-gray-300 group-hover:text-sawo-gold transition-colors">Iced Tea</span>
+                        <div class="flex gap-8 text-sm text-gray-500">
+                            <span>-</span>
+                            <span>20</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Chocolate -->
+            <div class="mb-16">
+                <h3 class="text-2xl font-serif text-white/90 mb-8 tracking-widest uppercase text-sm border-b border-white/10 pb-2">Chocolate</h3>
+                <div class="grid md:grid-cols-2 gap-x-12 gap-y-4">
+                    <div class="flex justify-between items-baseline menu-item group cursor-default">
+                        <span class="text-gray-300 group-hover:text-sawo-gold transition-colors">Milk Chocolate</span>
+                        <div class="flex gap-8 text-sm text-gray-500">
+                            <span>33</span>
+                            <span>35</span>
+                        </div>
+                    </div>
+                    <div class="flex justify-between items-baseline menu-item group cursor-default">
+                        <span class="text-gray-300 group-hover:text-sawo-gold transition-colors">Dark Chocolate</span>
+                        <div class="flex gap-8 text-sm text-gray-500">
+                            <span>33</span>
+                            <span>35</span>
+                        </div>
+                    </div>
+                    <div class="flex justify-between items-baseline menu-item group cursor-default">
+                        <span class="text-gray-300 group-hover:text-sawo-gold transition-colors">Seasalt</span>
+                        <div class="flex gap-8 text-sm text-gray-500">
+                            <span>33</span>
+                            <span>35</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Others -->
+            <div class="mb-16">
+                <h3 class="text-2xl font-serif text-white/90 mb-8 tracking-widest uppercase text-sm border-b border-white/10 pb-2">Others</h3>
+                <div class="grid md:grid-cols-2 gap-x-12 gap-y-4">
+                    <div class="flex justify-between items-baseline menu-item group cursor-default">
+                        <span class="text-gray-300 group-hover:text-sawo-gold transition-colors">Caramel Choco Float</span>
+                        <div class="flex gap-8 text-sm text-gray-500">
+                            <span>-</span>
+                            <span>38</span>
+                        </div>
+                    </div>
+                    <div class="flex justify-between items-baseline menu-item group cursor-default">
+                        <span class="text-gray-300 group-hover:text-sawo-gold transition-colors">Hazelnut Choco Float</span>
+                        <div class="flex gap-8 text-sm text-gray-500">
+                            <span>-</span>
+                            <span>38</span>
+                        </div>
+                    </div>
+                    <div class="flex justify-between items-baseline menu-item group cursor-default">
+                        <span class="text-gray-300 group-hover:text-sawo-gold transition-colors">Matcha Latte</span>
+                        <div class="flex gap-8 text-sm text-gray-500">
+                            <span>26</span>
+                            <span>28</span>
+                        </div>
+                    </div>
+                    <div class="flex justify-between items-baseline menu-item group cursor-default">
+                        <span class="text-gray-300 group-hover:text-sawo-gold transition-colors">Charcoal Latte</span>
+                        <div class="flex gap-8 text-sm text-gray-500">
+                            <span>26</span>
+                            <span>28</span>
+                        </div>
+                    </div>
+                    <div class="flex justify-between items-baseline menu-item group cursor-default">
+                        <span class="text-gray-300 group-hover:text-sawo-gold transition-colors">Red Velvet</span>
+                        <div class="flex gap-8 text-sm text-gray-500">
+                            <span>30</span>
+                            <span>35</span>
+                        </div>
+                    </div>
+                    <div class="flex justify-between items-baseline menu-item group cursor-default">
+                        <span class="text-gray-300 group-hover:text-sawo-gold transition-colors">Nebula</span>
+                        <div class="flex gap-8 text-sm text-gray-500">
+                            <span>-</span>
+                            <span>35</span>
+                        </div>
+                    </div>
+                    <div class="flex justify-between items-baseline menu-item group cursor-default">
+                        <span class="text-gray-300 group-hover:text-sawo-gold transition-colors">Sunset Trip</span>
+                        <div class="flex gap-8 text-sm text-gray-500">
+                            <span>-</span>
+                            <span>30</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Seasonal Section -->
+    <section id="seasonal" class="py-20 md:py-32 bg-sawo-dark relative overflow-hidden">
+        <div class="absolute inset-0 bg-gradient-to-r from-sawo-gold/5 to-transparent"></div>
+        <div class="max-w-6xl mx-auto px-6 relative z-10">
+            <div class="text-center mb-20">
+                <h2 class="text-4xl md:text-5xl font-serif text-sawo-gold mb-4 category-title">Seasonal Drinks</h2>
+                <p class="text-gray-500 italic font-serif text-lg">Limited time offerings</p>
+                <div class="w-24 h-px bg-gradient-to-r from-transparent via-sawo-gold to-transparent mx-auto mt-4"></div>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-x-12 gap-y-6 max-w-4xl mx-auto">
+                <div class="flex justify-between items-baseline menu-item group cursor-default p-4 border-b border-white/5">
+                    <span class="text-gray-300 group-hover:text-sawo-gold transition-colors text-lg">Almond Latte</span>
+                    <div class="flex gap-8 text-sm text-gray-500">
+                        <span>35</span>
+                        <span>32</span>
+                    </div>
+                </div>
+                <div class="flex justify-between items-baseline menu-item group cursor-default p-4 border-b border-white/5">
+                    <span class="text-gray-300 group-hover:text-sawo-gold transition-colors text-lg">Almond Milk</span>
+                    <div class="flex gap-8 text-sm text-gray-500">
+                        <span>30</span>
+                        <span>30</span>
+                    </div>
+                </div>
+                <div class="flex justify-between items-baseline menu-item group cursor-default p-4 border-b border-white/5">
+                    <span class="text-gray-300 group-hover:text-sawo-gold transition-colors text-lg">Creamy Chocolate</span>
+                    <div class="flex gap-8 text-sm text-gray-500">
+                        <span>39</span>
+                        <span>-</span>
+                    </div>
+                </div>
+                <div class="flex justify-between items-baseline menu-item group cursor-default p-4 border-b border-white/5">
+                    <span class="text-gray-300 group-hover:text-sawo-gold transition-colors text-lg">Creamy Matcha</span>
+                    <div class="flex gap-8 text-sm text-gray-500">
+                        <span>32</span>
+                        <span>-</span>
+                    </div>
+                </div>
+                <div class="flex justify-between items-baseline menu-item group cursor-default p-4 border-b border-white/5">
+                    <span class="text-gray-300 group-hover:text-sawo-gold transition-colors text-lg">Creamy Iced Coffee</span>
+                    <div class="flex gap-8 text-sm text-gray-500">
+                        <span>33</span>
+                        <span>-</span>
+                    </div>
+                </div>
+                <div class="flex justify-between items-baseline menu-item group cursor-default p-4 border-b border-white/5">
+                    <span class="text-gray-300 group-hover:text-sawo-gold transition-colors text-lg">Coconut Latte</span>
+                    <div class="flex gap-8 text-sm text-gray-500">
+                        <span>32</span>
+                        <span>30</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mt-16 text-center">
+                <h3 class="text-xl font-serif text-white/80 mb-6 tracking-widest uppercase text-sm">Manual Brew</h3>
+                <div class="flex justify-center gap-16">
+                    <div class="text-center">
+                        <p class="text-gray-300 mb-2">Kamojang Wine</p>
+                        <p class="text-sawo-gold font-serif text-xl">28</p>
+                    </div>
+                    <div class="text-center">
+                        <p class="text-gray-300 mb-2">Ijen Pink Honey</p>
+                        <p class="text-sawo-gold font-serif text-xl">28</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Food Section -->
+    <section id="food" class="py-20 md:py-32">
+        <div class="max-w-6xl mx-auto px-6">
+            <div class="text-center mb-20">
+                <h2 class="text-4xl md:text-5xl font-serif text-sawo-gold mb-4 category-title">Food</h2>
+                <div class="w-24 h-px bg-gradient-to-r from-transparent via-sawo-gold to-transparent mx-auto"></div>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-12">
+                <!-- Croissant -->
+                <div class="space-y-6">
+                    <h3 class="text-2xl font-serif text-white/90 tracking-widest uppercase text-sm border-b border-white/10 pb-2">Croissant</h3>
+                    <div class="space-y-4">
+                        <div class="flex justify-between items-baseline menu-item group cursor-default">
+                            <span class="text-gray-300 group-hover:text-sawo-gold transition-colors">Plain</span>
+                            <span class="text-gray-500">15</span>
+                        </div>
+                        <div class="flex justify-between items-baseline menu-item group cursor-default">
+                            <span class="text-gray-300 group-hover:text-sawo-gold transition-colors">Chocolate</span>
+                            <span class="text-gray-500">25</span>
+                        </div>
+                        <div class="flex justify-between items-baseline menu-item group cursor-default">
+                            <span class="text-gray-300 group-hover:text-sawo-gold transition-colors">Almond</span>
+                            <span class="text-gray-500">25</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Sandwich -->
+                <div class="space-y-6">
+                    <h3 class="text-2xl font-serif text-white/90 tracking-widest uppercase text-sm border-b border-white/10 pb-2">Sandwich</h3>
+                    <div class="space-y-4">
+                        <div class="flex justify-between items-start menu-item group cursor-default">
+                            <div>
+                                <span class="text-gray-300 group-hover:text-sawo-gold transition-colors block">Smoked Chicken</span>
+                                <span class="text-xs text-gray-600 italic">Smoked Chicken, Cheddar, Mayonnaise</span>
+                            </div>
+                            <span class="text-gray-500">38</span>
+                        </div>
+                        <div class="flex justify-between items-start menu-item group cursor-default">
+                            <div>
+                                <span class="text-gray-300 group-hover:text-sawo-gold transition-colors block">Beef and Egg</span>
+                                <span class="text-xs text-gray-600 italic">Smoked Beef, Egg</span>
+                            </div>
+                            <span class="text-gray-500">38</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Sliced Cake -->
+                <div class="space-y-6">
+                    <h3 class="text-2xl font-serif text-white/90 tracking-widest uppercase text-sm border-b border-white/10 pb-2">Sliced Cake & Others</h3>
+                    <div class="space-y-4">
+                        <div class="flex justify-between items-baseline menu-item group cursor-default">
+                            <span class="text-gray-300 group-hover:text-sawo-gold transition-colors">Red Velvet Cake</span>
+                            <span class="text-gray-500">37</span>
+                        </div>
+                        <div class="flex justify-between items-baseline menu-item group cursor-default">
+                            <span class="text-gray-300 group-hover:text-sawo-gold transition-colors">Cheesecake</span>
+                            <span class="text-gray-500">35</span>
+                        </div>
+                        <div class="flex justify-between items-baseline menu-item group cursor-default">
+                            <span class="text-gray-300 group-hover:text-sawo-gold transition-colors">Quiche</span>
+                            <span class="text-gray-500">28</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Customisation Section -->
+    <section id="custom" class="py-20 md:py-32 bg-sawo-dark relative">
+        <div class="max-w-4xl mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl md:text-5xl font-serif text-sawo-gold mb-4 category-title">Customise</h2>
+                <p class="text-gray-500 italic">Make it yours</p>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-12">
+                <div class="glass-effect p-8 rounded-sm">
+                    <h3 class="text-xl font-serif text-white/90 mb-6 tracking-widest uppercase text-sm">Sugar</h3>
+                    <div class="flex justify-between text-gray-400 text-sm">
+                        <span class="hover:text-sawo-gold transition-colors cursor-default">0%</span>
+                        <span class="hover:text-sawo-gold transition-colors cursor-default">25%</span>
+                        <span class="hover:text-sawo-gold transition-colors cursor-default">50%</span>
+                        <span class="hover:text-sawo-gold transition-colors cursor-default">100%</span>
+                        <span class="hover:text-sawo-gold transition-colors cursor-default">150%</span>
+                    </div>
+                    <div class="w-full h-px bg-gradient-to-r from-transparent via-white/20 to-transparent mt-4"></div>
+                </div>
+
+                <div class="glass-effect p-8 rounded-sm">
+                    <h3 class="text-xl font-serif text-white/90 mb-6 tracking-widest uppercase text-sm">Ice</h3>
+                    <div class="flex justify-between text-gray-400 text-sm">
+                        <span class="hover:text-sawo-gold transition-colors cursor-default">No Ice</span>
+                        <span class="hover:text-sawo-gold transition-colors cursor-default">Less Ice</span>
+                        <span class="hover:text-sawo-gold transition-colors cursor-default">Normal</span>
+                        <span class="hover:text-sawo-gold transition-colors cursor-default">Extra</span>
+                    </div>
+                    <div class="w-full h-px bg-gradient-to-r from-transparent via-white/20 to-transparent mt-4"></div>
+                </div>
+            </div>
+
+            <div class="mt-12 glass-effect p-8 rounded-sm max-w-2xl mx-auto">
+                <h3 class="text-xl font-serif text-white/90 mb-6 tracking-widest uppercase text-sm text-center">Extra</h3>
+                <div class="grid grid-cols-2 gap-6">
+                    <div class="flex justify-between items-center menu-item group cursor-default">
+                        <span class="text-gray-300 group-hover:text-sawo-gold transition-colors">Soy</span>
+                        <span class="text-sawo-gold font-serif">7</span>
+                    </div>
+                    <div class="flex justify-between items-center menu-item group cursor-default">
+                        <span class="text-gray-300 group-hover:text-sawo-gold transition-colors">Oat</span>
+                        <span class="text-sawo-gold font-serif">15</span>
+                    </div>
+                    <div class="flex justify-between items-center menu-item group cursor-default">
+                        <span class="text-gray-300 group-hover:text-sawo-gold transition-colors">Ice Cream</span>
+                        <span class="text-sawo-gold font-serif">5</span>
+                    </div>
+                    <div class="flex justify-between items-center menu-item group cursor-default">
+                        <span class="text-gray-300 group-hover:text-sawo-gold transition-colors">Extra Shot</span>
+                        <span class="text-sawo-gold font-serif">5</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-12 border-t border-white/10 bg-sawo-darker">
+        <div class="max-w-6xl mx-auto px-6 text-center">
+            <div class="text-3xl font-serif text-sawo-gold mb-4 tracking-widest">S A W O</div>
+            <p class="text-gray-600 text-sm tracking-widest uppercase mb-8">Artisan Coffee House</p>
+            <div class="flex justify-center space-x-6 text-gray-500 text-xs tracking-wider">
+                <span>Mon - Sun</span>
+                <span>•</span>
+                <span>8am - 10pm</span>
+            </div>
+            <p class="text-gray-700 text-xs mt-8">© 2026 Sawo Coffee. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile menu toggle
+        function toggleMenu() {
+            const menu = document.getElementById('mobileMenu');
+            menu.classList.toggle('hidden');
+        }
+
+        // Navbar scroll effect
+        window.addEventListener('scroll', () => {
+            const navbar = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                navbar.classList.add('bg-sawo-darker/95');
+                navbar.classList.remove('glass-effect');
+            } else {
+                navbar.classList.remove('bg-sawo-darker/95');
+                navbar.classList.add('glass-effect');
+            }
+        });
+
+        // Intersection Observer for fade-in animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('fade-in');
+                    entry.target.style.opacity = '1';
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('section').forEach(section => {
+            section.style.opacity = '0';
+            observer.observe(section);
+        });
+
+        // Smooth scroll for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
